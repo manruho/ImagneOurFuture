@@ -177,9 +177,6 @@ input[type=range]:hover::-webkit-slider-thumb {box-shadow:0 0 0 5px #7968dc21}
 .meter {height:8px;border-radius:9px;background:var(--track);position:relative;margin-top:10px}
 .meter i {display:block;background:linear-gradient(to right,#9983ef,#6948ce);border-radius:9px;height:100%}
 .meter em {height:16px;width:3px;position:absolute;top:-4px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 1px var(--paper);transform:translateX(-50%)}
-.primary {width:100%;border-radius:10px;border:1px solid transparent;background:var(--soft);color:var(--violet);padding:13px;justify-content:center;font-size:15px;position:relative;margin-top:18px}
-.primary svg:last-child {position:absolute;right:12px}
-.primary:hover:enabled {background:var(--violet);color:var(--paper)}
 .past {margin-top:18px}
 table {width:100%;border-collapse:collapse;text-align:right;font-size:14px;margin-top:12px}
 th,td {padding:10px 3px;border-bottom:1px solid var(--line)}
@@ -205,10 +202,6 @@ dialog form button {font-size:24px;border:0;padding:0 8px}
 .body h3:not(:first-child) {margin-top:22px}
 .links {display:grid;gap:10px;margin:15px 0}
 .links a:after {content:" ↗"}
-#requirements h3 {margin-top:18px;color:var(--violet);font-size:15px}
-#requirements table {margin-top:5px}
-#requirements td:nth-last-child(-n+3) {font-weight:600}
-#requirements th,#requirements td {overflow-wrap:anywhere}
 @media (max-width:1100px) {
   .wrap {width:95%}
   .workspace {gap:16px;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr)}
@@ -232,13 +225,12 @@ dialog form button {font-size:24px;border:0;padding:0 8px}
   .landscape {width:42%}
   #mobileSave {display:inline}
   #compact:not([hidden]) {
-    display:flex;align-items:center;justify-content:space-between;position:fixed;z-index:5;bottom:0;left:0;right:0;
-    background:#482f9c;color:white;box-shadow:0 -4px 16px #3823571c;padding:10px 5% calc(10px + env(safe-area-inset-bottom));gap:6px;
+    display:block;position:fixed;z-index:5;bottom:0;left:0;right:0;
+    background:#482f9c;color:white;box-shadow:0 -4px 16px #3823571c;padding:10px 5% calc(10px + env(safe-area-inset-bottom));
   }
-  #compact a {display:grid;text-decoration:none;color:white;flex:1}
+  #compact a {display:grid;text-decoration:none;color:white}
   #miniGap {font-size:12px}
   #miniGap span {display:inline-block;white-space:nowrap;margin-right:4px}
-  #miniReverse {color:#462397;background:white}
   footer {padding-bottom:105px;flex-wrap:wrap}
 }
 @media (max-width:620px) {
@@ -274,7 +266,6 @@ dialog form button {font-size:24px;border:0;padding:0 8px}
   .goal {margin:13px 0 18px}
   .goal b {font-size:17px;padding-left:3px}
   .gap {font-size:13px;padding:3px 7px}
-  .primary {padding:11px}
   .fields {grid-template-columns:minmax(0,1fr) 102px 80px;gap:0 5px}
   .labels span:nth-child(2) {grid-column:2}
   .labels {padding:10px 0 4px}
@@ -291,11 +282,6 @@ dialog form button {font-size:24px;border:0;padding:0 8px}
   table {font-size:13px}
 }
 @media (max-width:455px) {
-  #requirements table {font-size:12px;table-layout:fixed}
-  #requirements th:first-child {width:23%}
-  #requirements th:nth-child(2) {width:24%}
-  #requirements th {font-size:11px}
-  #requirements th,#requirements td {padding:8px 1px}
   .selectors>label {grid-column:1/-1}
   .selectors {grid-template-columns:1.25fr 1fr;gap:8px}
   .selectors select {font-size:16px}
@@ -537,11 +523,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <p id="scaled" class="warn"></p>
             <small id="medicalNote" hidden>過去の得点は、大学が「医学類」として公表した値です。地域枠との併願者も含みます。</small>
             <div id="targets" aria-live="polite"></div>
-            <button id="reverse" class="flex primary">
-              <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.2m3.8 0h.2m3.8 0h.2M8 14h.2m3.8 0h.2m3.8 0v4M8 18h.2m3.8 0h.2"/></svg>
-              科目ごとの必要点を逆算
-              <svg class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-            </button>
             <small>過去の合格者総合点を使った目安です。合否の判定には使えません。</small>
           </div>
         </section>
@@ -559,18 +540,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 <div id="compact" hidden>
   <a href="#result"><b id="miniScore"></b><span id="miniGap"></span></a>
-  <button id="miniReverse">逆算</button>
 </div>
 
-<dialog id="calculator" aria-labelledby="calcTitle">
-  <form method="dialog" class="flex"><h2 id="calcTitle">科目ごとの必要点</h2><button aria-label="閉じる">×</button></form>
-  <div class="body">
-    <b id="calcSummary"></b>
-    <p>ほかの科目を固定して、選択年度の公表点に届く最小の整数点を求めます。入力欄と同じ単位で、共通テストは素点、個別試験は2027年度配点の予想点です。</p>
-    <p>「不足」は満点でも届かない場合です。複数の科目を調整してみてください。</p>
-    <div id="requirements"></div>
-  </div>
-</dialog>
 <dialog id="reference" aria-labelledby="refTitle">
   <form method="dialog" class="flex"><h2 id="refTitle">出典・計算方法</h2><button aria-label="閉じる">×</button></form>
   <div class="body">
@@ -592,9 +563,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <h3>個別試験・過去の得点との比較</h3>
     <p>個別試験の理科2科目は教科配点を等分して試算します。内訳の配点がない芸術の前期実技は午前・午後の合計点で入力します。大学による得点調整、第1段階選抜、調査書等の評価は試算の対象外です。</p>
     <p>入力した点数と選択内容は、このブラウザのIndexedDBに保存します。旧版で保存したデータは同じサイトで初回に引き継ぎます。</p>
-    <p>比較・逆算には各年度の公表総合点をそのまま使います。入力した共通テストの素点と個別試験の科目別得点率を、比較年度の配点で再計算します。2025・2026年度は「情報Ⅰ」に当時の換算式を適用します。過去の合格者の科目別得点は公表されていないため、2027年度の合格点は推定できません。</p>
+    <p>比較には各年度の公表総合点をそのまま使います。入力した共通テストの素点と個別試験の科目別得点率を、比較年度の配点で再計算します。2025・2026年度は「情報Ⅰ」に当時の換算式を適用します。過去の合格者の科目別得点は公表されていないため、2027年度の合格点は推定できません。</p>
     <p>2024年度は旧課程のため「情報Ⅰ」を除き、地歴・公民や数学などは教科内の対応する枠で得点率を引き継ぐ参考試算です。社会工学類後期は小論文と面接の対応が取れず、2023年度は科目別配点が未確認のため、公表値のみ表示します。</p>
-    <p>合計と差は丸める前の値で計算します。表示は原則小数第1位まで、必要点は整数に切り上げます。「対象外」は当時の配点がない科目です。</p>
+    <p>合計と差は丸める前の値で計算します。表示は原則小数第1位までです。</p>
     <div class="links">
       <a href="https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/04/R8_nyusikekka.pdf" target="_blank" rel="noopener">2026年度 入学試験実施結果 p.1</a>
       <a href="https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2025/11/R7_nyusikekka_20251120.pdf" target="_blank" rel="noopener">2025年度 入学試験実施結果 p.1</a>
@@ -1014,7 +985,7 @@ function settings(block) {
   block.append(box);
 }
 
-// 各科目の換算は base + 素点 × slope。情報Ⅰの一律加点も同じ式で逆算する。
+// 各科目の換算は base + 素点 × slope。
 function makeFields(subjects, common) {
   const used = new Set();
   return subjects.map(({label, points, max = points, base = 0}, index) => {
@@ -1174,7 +1145,7 @@ function comparison(year) {
     const relief = year === 2025 ? 0.75 : 0.5;
     const base = field.name === '情報Ⅰ' ? points * relief : 0;
     const slope = (points - base) / field.max;
-    return {field, points, base, slope, earned:base + field.value * slope};
+    return {field, points, earned:base + field.value * slope};
   });
   if (Math.abs(sum(parts.map(part => part.points)) - max) > 1e-8) {
     result.reason = '当時の満点と配点の合計が一致しないため、公表値のみ掲載します。';
@@ -1240,7 +1211,6 @@ function goal(title, target, result) {
 
 function compare() {
   const result = comparison(parseInt($('year').value, 10));
-  $('reverse').hidden = $('miniReverse').hidden = !result?.parts;
   $('historicalScore').replaceChildren();
   $('scaled').textContent = '';
   document.querySelectorAll('#history tr[data-year]').forEach(row => {
@@ -1307,36 +1277,6 @@ function update() {
   compare();
 }
 
-function required(part, target, earned) {
-  if (!part.slope) return '対象外';
-  const otherPoints = earned - part.earned;
-  const raw = Math.ceil((target - otherPoints - part.base) / part.slope - 1e-8);
-  return raw > part.field.max ? '不足' : Math.max(0, raw);
-}
-function reverse() {
-  const targets = comparison(parseInt($('year').value, 10));
-  if (!targets?.parts) return;
-  $('calcSummary').textContent = `${state.choice}・${state.late ? '後期' : '前期'}　${$('year').value}の得点基準`;
-  let html = `<p>最低 ${fmt(targets.low)}点 ／ 平均 ${fmt(targets.avg)}点 ／ 最高 ${fmt(targets.high)}点</p>`;
-  if (targets.year === 2024) html += '<p class="warn">旧課程の配点での参考値です。情報Ⅰは対象外です。</p>';
-  for (const common of [true, false]) {
-    html += `<h3>${common ? '共通テスト' : '個別試験'}</h3><table>
-      <thead><tr><th>科目</th><th>現在 / 満点</th><th>最低点</th><th>平均点</th><th>最高点</th></tr></thead><tbody>`;
-    for (const part of targets.parts.filter(part => part.field.common === common)) {
-      const {field} = part;
-      html += `<tr><td>${field.name}</td><td>${field.value} / ${field.max}</td>`;
-      for (const target of [targets.low, targets.avg, targets.high]) {
-        const amount = required(part, target, targets.earned);
-        html += `<td class="${amount === '不足' ? 'warn' : ''}">${amount}</td>`;
-      }
-      html += '</tr>';
-    }
-    html += '</tbody></table>';
-  }
-  $('requirements').innerHTML = html;
-  $('calculator').showModal();
-}
-
 $('group').onchange = () => { chooseGroup(); selectExam(state.late); };
 $('choice').onchange = () => selectExam(state.late);
 $('early').onclick = () => selectExam(false);
@@ -1352,7 +1292,6 @@ $('reset').onclick = () => {
   save();
 };
 $('reset').title = '選択中の区分の得点を初期値（約70%）に戻す';
-$('reverse').onclick = $('miniReverse').onclick = reverse;
 $('guide').onclick = $('more').onclick = () => $('reference').showModal();
 
 function compactScore() {
